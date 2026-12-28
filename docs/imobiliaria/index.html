@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de vendas · Residencial Ipê do Norte (demonstração)</title>
+<meta name="description" content="Espelho de vendas, funil de leads e origem das vendas de um lançamento imobiliário. Demonstração da Quilate Tech com dados fictícios.">
+<link rel="stylesheet" href="../assets/base.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <h1>Residencial Ipê do Norte</h1>
+    <span class="sub">Construtora Vereda · vendas do lançamento</span>
+  </div>
+  <a class="voltar" href="../index.html">Outros painéis</a>
+</header>
+<main>
+  <p class="aviso">Empreendimento, construtora e clientes fictícios, criados para demonstração. Torre A lançada em fevereiro e torre B em junho de 2026, dados até 27 de dezembro.</p>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="filtro">Torre
+      <div class="pilulas" id="f-torre">
+        <button data-v="" aria-pressed="true">As duas</button>
+        <button data-v="A">Torre A</button>
+        <button data-v="B">Torre B</button>
+      </div>
+    </div>
+    <label class="filtro">Origem do cliente
+      <select id="f-origem"><option value="-1">Todas</option></select>
+    </label>
+    <button class="limpar" id="limpar" hidden>Ver todas as origens</button>
+  </div>
+
+  <section class="numeros" aria-label="Resumo">
+    <div class="numero"><div class="rotulo">Valor vendido</div><div class="valor" id="k-vgv">–</div><div class="nota" id="k-vgv-n"></div></div>
+    <div class="numero"><div class="rotulo">Unidades vendidas</div><div class="valor" id="k-un">–</div><div class="nota" id="k-un-n"></div></div>
+    <div class="numero"><div class="rotulo">Leads recebidos</div><div class="valor" id="k-leads">–</div><div class="nota" id="k-leads-n"></div></div>
+    <div class="numero"><div class="rotulo">De lead a venda</div><div class="valor" id="k-conv">–</div><div class="nota" id="k-conv-n"></div></div>
+  </section>
+
+  <div class="grade">
+    <section class="cartao c7" id="esp">
+      <div class="cabeca"><div><h2>Espelho de vendas</h2><p>Cada quadrado é um apartamento. Clique para ver os detalhes.</p></div>
+        <button class="ver-tabela" aria-pressed="false">Ver tabela</button></div>
+      <div class="grafico" id="g-esp" style="height:auto">
+        <div class="espelho" id="espelho"></div>
+        <div class="legenda"><span><i style="background:var(--s1);border-color:var(--s1)"></i>Vendida</span><span><i style="background:var(--s4);border-color:var(--s4)"></i>Reservada</span><span><i></i>Disponível</span></div>
+        <div class="detalhe" id="detalhe" aria-live="polite"></div>
+      </div>
+      <div class="tabela-wrap"></div>
+    </section>
+
+    <section class="cartao c5" id="fun">
+      <div class="cabeca"><div><h2>Do primeiro contato à venda</h2><p id="fun-sub">Quantos leads chegaram a cada etapa.</p></div>
+        <button class="ver-tabela" aria-pressed="false">Ver tabela</button></div>
+      <div class="grafico alto" id="g-fun"></div>
+      <div class="tabela-wrap"></div>
+    </section>
+
+    <section class="cartao c7" id="ori">
+      <div class="cabeca"><div><h2>De onde vêm os clientes que compram</h2><p id="ori-sub">Leads por origem e quantos viraram venda. Clique para filtrar.</p></div>
+        <button class="ver-tabela" aria-pressed="false">Ver tabela</button></div>
+      <div class="grafico" id="g-ori"></div>
+      <div class="tabela-wrap"></div>
+    </section>
+
+    <section class="cartao c5 acao" id="par">
+      <div class="cabeca"><div><h2>Propostas paradas</h2><p>Sem resposta há mais de 10 dias.</p></div></div>
+      <p class="frase" id="par-frase"></p>
+      <ul class="lista" id="par-lista"></ul>
+    </section>
+
+    <section class="cartao c12" id="mes">
+      <div class="cabeca"><div><h2>Unidades vendidas por mês</h2><p id="mes-sub"></p></div>
+        <button class="ver-tabela" aria-pressed="false">Ver tabela</button></div>
+      <div class="grafico baixo" id="g-mes"></div>
+      <div class="tabela-wrap"></div>
+    </section>
+  </div>
+
+  <footer class="rodape"><span>Demonstração feita pela Quilate Tech, Montes Claros (MG).</span><span>Gráficos: Apache ECharts</span></footer>
+</main>
+<script src="../assets/vendor/echarts.min.js"></script>
+<script src="../assets/painel.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
